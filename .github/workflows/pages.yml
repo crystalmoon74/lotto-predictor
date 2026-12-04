@@ -20,6 +20,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
     steps:
       - uses: actions/checkout@v7
 
@@ -28,6 +32,24 @@ jobs:
           mkdir -p public/data
           curl -fsSL --retry 3 -o public/data/all.json https://smok95.github.io/lotto/results/all.json
           node -e "const d=require('./public/data/all.json'); console.log('draws:', d.length, 'latest:', d[d.length-1].draw_no)"
+
+      - name: Archive v2 recommendations before the draw
+        id: archive
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: |
+          node scripts/record-v2.js public/data/all.json
+          if ! git diff --quiet -- public/v2/records.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -- public/v2/records.json
+            git commit -m "Record v2 recommendations for the upcoming draw"
+            git push origin HEAD:main
+          fi
+
+      - name: Use the previously published archive if recording failed
+        if: steps.archive.outcome == 'failure'
+        run: git show "${GITHUB_SHA}:public/v2/records.json" > public/v2/records.json
 
       - uses: actions/configure-pages@v6
 

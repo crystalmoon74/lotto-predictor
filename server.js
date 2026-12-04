@@ -60,6 +60,8 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
+  if (url.pathname === '/v2') { res.writeHead(302, { Location: '/v2/' }); res.end(); return; }
+  if (url.pathname === '/v2/') url.pathname = '/v2/index.html';
   if (url.pathname === '/api/draws') {
     await refresh(url.searchParams.get('refresh') === '1');
     const slim = draws.map((d) => ({ draw_no: d.draw_no, numbers: d.numbers, bonus_no: d.bonus_no, date: d.date, prize1: d.divisions?.[0]?.prize, winners1: d.divisions?.[0]?.winners }));

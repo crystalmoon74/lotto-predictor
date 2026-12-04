@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>로또 6/45 · 분산 추천 v2</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="strategy.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+  <header><div class="wrap nav"><strong>로또 6/45 <small>v2</small></strong><a href="../">기존 예측기 ↗</a></div></header>
+  <main class="wrap">
+    <section class="intro"><div><p class="eyebrow">이번 주 분산 추천</p><h1>다섯 장, 서로 다른 30개 번호</h1><p>1~45 중 30개를 뽑아 다섯 조합에 나눕니다. 모든 조합의 1등 확률은 같습니다.</p></div></section>
+    <section class="grid">
+      <article class="ticket"><div class="tickethead"><h2 id="draw">회차 확인 중</h2><span id="date"></span></div>
+        <div id="sets"></div><div class="actions"><button id="copy" disabled>번호 복사</button><button id="save" disabled>내 선택에 저장</button></div><p id="message" role="status"></p>
+      </article>
+      <aside><p class="eyebrow">5장 구매 기준 · 이론값</p><h2>한 장 이상 당첨될 확률</h2>
+        <strong class="big">11.87<span>%</span></strong><p>중복 없는 5장으로 같은 회차에서 5등 이상에 한 번이라도 당첨될 확률입니다.</p><hr><div class="pair"><span>독립 무작위 5장</span><b>11.36%</b></div><div class="pair"><span>한 장의 5등 이상 확률</span><b>2.38%</b></div></aside>
+    </section>
+    <section class="panel"><h2>추천 성과</h2><p>같은 회차에 전략별로 5장씩 비교합니다. 당첨 회차율은 5등 이상을 한 장이라도 맞힌 회차의 비율입니다.</p>
+      <div class="tabs" aria-label="성과 기간"><button id="live" aria-pressed="true">추첨 전 기록</button><button id="back" aria-pressed="false">최근 52회 재현</button></div>
+      <div id="performance" aria-live="polite">데이터를 불러오는 중입니다.</div>
+    </section>
+    <section class="panel"><h2>내 선택 기록</h2><p>이 브라우저에 저장한 추천을 결과 발표 후 등수별로 채점합니다.</p><div id="personal"></div></section>
+  </main><footer class="wrap">로또 6/45 · 분산 추천 v2 <a href="https://www.dhlottery.co.kr/">동행복권</a></footer>
+</body></html>
